@@ -1,0 +1,268 @@
+<div class="container">
+  <h1>Game Catalog</h1>
+
+  <!-- ===== Gestión de videojuegos: formulario Template-Driven ===== -->
+  <h2>Gestión de videojuegos</h2>
+
+  <form class="game-form" #gameForm="ngForm" (ngSubmit)="saveGame(gameForm)">
+
+    <!-- Apartados 13 y 14: título -->
+    <div class="field">
+      <label for="title">Título</label>
+      <input
+        id="title"
+        type="text"
+        name="title"
+        [(ngModel)]="game.title"
+        required
+        minlength="3"
+        maxlength="40"
+        #title="ngModel"
+        [class.invalid-control]="title.invalid && (title.dirty || title.touched)"
+        [class.valid-control]="title.valid && title.dirty"
+      >
+      @if (title.invalid && (title.dirty || title.touched)) {
+        @if (title.errors?.['required']) {
+          <p class="error">El título es obligatorio.</p>
+        }
+        @if (title.errors?.['minlength']) {
+          <p class="error">El título debe tener al menos 3 caracteres.</p>
+        }
+        @if (title.errors?.['maxlength']) {
+          <p class="error">El título no puede superar los 40 caracteres.</p>
+        }
+      }
+    </div>
+
+    <!-- Apartado 16: género -->
+    <div class="field">
+      <label for="genre">Género</label>
+      <select
+        id="genre"
+        name="genre"
+        [(ngModel)]="game.genre"
+        required
+        #genre="ngModel"
+        [class.invalid-control]="genre.invalid && (genre.dirty || genre.touched)"
+        [class.valid-control]="genre.valid && genre.dirty"
+      >
+        <option value="">Selecciona un género</option>
+        <option value="Platform">Platform</option>
+        <option value="Strategy">Strategy</option>
+        <option value="Racing">Racing</option>
+        <option value="RPG">RPG</option>
+        <option value="Action">Action</option>
+        <option value="Adventure">Adventure</option>
+        <option value="Simulation">Simulation</option>
+        <option value="Sports">Sports</option>
+      </select>
+      @if (genre.invalid && genre.touched) {
+        <p class="error">Debes seleccionar un género.</p>
+      }
+    </div>
+
+    <!-- Apartado 17: plataforma -->
+    <div class="field">
+      <label for="platform">Plataforma</label>
+      <select
+        id="platform"
+        name="platform"
+        [(ngModel)]="game.platform"
+        required
+        #platform="ngModel"
+        [class.invalid-control]="platform.invalid && (platform.dirty || platform.touched)"
+        [class.valid-control]="platform.valid && platform.dirty"
+      >
+        <option value="">Selecciona una plataforma</option>
+        <option value="PC">PC</option>
+        <option value="PlayStation">PlayStation</option>
+        <option value="Xbox">Xbox</option>
+        <option value="Switch">Switch</option>
+      </select>
+      @if (platform.invalid && platform.touched) {
+        <p class="error">Debes seleccionar una plataforma.</p>
+      }
+    </div>
+
+    <!-- Apartado 18: precio -->
+    <div class="field">
+      <label for="price">Precio</label>
+      <input
+        id="price"
+        type="number"
+        name="price"
+        [(ngModel)]="game.price"
+        required
+        min="0.01"
+        max="100"
+        #price="ngModel"
+        [class.invalid-control]="price.invalid && (price.dirty || price.touched)"
+        [class.valid-control]="price.valid && price.dirty"
+      >
+      @if (price.invalid && (price.dirty || price.touched)) {
+        @if (price.errors?.['required']) {
+          <p class="error">El precio es obligatorio.</p>
+        }
+        @if (price.errors?.['min']) {
+          <p class="error">El precio debe ser superior a 0.</p>
+        }
+        @if (price.errors?.['max']) {
+          <p class="error">El precio no puede superar 100 €.</p>
+        }
+      }
+    </div>
+
+    <!-- Apartado 19: stock -->
+    <div class="field">
+      <label for="stock">Stock</label>
+      <input
+        id="stock"
+        type="number"
+        name="stock"
+        [(ngModel)]="game.stock"
+        required
+        min="0"
+        max="999"
+        #stock="ngModel"
+        [class.invalid-control]="stock.invalid && (stock.dirty || stock.touched)"
+        [class.valid-control]="stock.valid && stock.dirty"
+      >
+      @if (stock.invalid && (stock.dirty || stock.touched)) {
+        @if (stock.errors?.['required']) {
+          <p class="error">El stock es obligatorio.</p>
+        }
+        @if (stock.errors?.['min']) {
+          <p class="error">El stock no puede ser negativo.</p>
+        }
+        @if (stock.errors?.['max']) {
+          <p class="error">El stock no puede superar 999.</p>
+        }
+      }
+    </div>
+
+    <!-- Apartado 21: indicador global del formulario -->
+    @if (gameForm.invalid && gameForm.dirty) {
+      <p class="error">Existen campos pendientes de corregir.</p>
+    }
+    @if (gameForm.valid && gameForm.dirty) {
+      <p class="ok">Formulario preparado para guardar.</p>
+    }
+
+    <!-- Apartados 22, 34 y 35: botones -->
+    <div class="actions">
+      <button type="submit" [disabled]="gameForm.invalid">
+        @if (game.id) {
+          Actualizar
+        } @else {
+          Crear
+        }
+      </button>
+      <button type="button" (click)="cancelEdit(gameForm)">
+        Cancelar
+      </button>
+    </div>
+
+    <!-- Apartado 37: bloque didáctico (puede eliminarse al finalizar) -->
+    <pre class="debug">
+Formulario válido: {{ gameForm.valid }}
+Formulario dirty: {{ gameForm.dirty }}
+Título válido: {{ title.valid }}
+Título dirty: {{ title.dirty }}
+Título touched: {{ title.touched }}
+Errores:
+{{ title.errors | json }}
+    </pre>
+  </form>
+
+  <hr>
+
+  <h2>Catálogo</h2>
+
+  <!-- Apartado 9: buscar por ID -->
+  <div class="panel">
+    <label>Buscar videojuego por ID:</label>
+    <input #idInput type="number" placeholder="Ej: 5">
+    <button (click)="searchById(idInput.value)">Buscar</button>
+  </div>
+
+  @if (foundGame) {
+    <div class="result">
+      <h3>Resultado: {{ foundGame.title }}</h3>
+      <p>{{ foundGame.genre }} · {{ foundGame.platform }}</p>
+      <p>{{ foundGame.price }} €</p>
+    </div>
+  }
+
+  @if (searchError) {
+    <p class="error">{{ searchError }}</p>
+  }
+
+  <!-- Apartado 16: búsqueda por título -->
+  <div class="panel">
+    <label>Título:</label>
+    <input #titleInput type="text" placeholder="Ej: Racing">
+    <button (click)="onSearchTitle(titleInput.value)">Buscar</button>
+  </div>
+
+  <!-- Apartados 13 y 14: filtros -->
+  <div class="panel">
+    <label>Género:</label>
+    <select #genreSelect (change)="onGenreChange(genreSelect.value)">
+      <option value="">Todos</option>
+      <option value="Action">Action</option>
+      <option value="Adventure">Adventure</option>
+      <option value="RPG">RPG</option>
+      <option value="Racing">Racing</option>
+      <option value="Simulation">Simulation</option>
+      <option value="Sports">Sports</option>
+      <option value="Strategy">Strategy</option>
+    </select>
+
+    <label>Plataforma:</label>
+    <select #platformSelect (change)="onPlatformChange(platformSelect.value)">
+      <option value="">Todas</option>
+      <option value="PC">PC</option>
+      <option value="PlayStation">PlayStation</option>
+      <option value="Xbox">Xbox</option>
+      <option value="Switch">Switch</option>
+    </select>
+  </div>
+
+  <!-- Apartado 18: rango de precios -->
+  <div class="panel">
+    <label>Precio mínimo:</label>
+    <input #minInput type="number" placeholder="Ej: 20">
+    <label>Precio máximo:</label>
+    <input #maxInput type="number" placeholder="Ej: 30">
+    <button (click)="onFilterPrice(minInput.value, maxInput.value)">Filtrar</button>
+  </div>
+
+  <hr>
+
+  <!-- Listado -->
+  @for (game of games; track game.id) {
+    <div class="game-card">
+      <h3>{{ game.title }}</h3>
+      <p>{{ game.genre }} · {{ game.platform }}</p>
+      <p class="price">{{ game.price }} €</p>
+      <p>Stock {{ game.stock }}</p>
+      <!-- Apartado 29: editar -->
+      <button type="button" (click)="editGame(game)">Editar</button>
+    </div>
+  }
+
+  @if (games.length === 0) {
+    <p class="empty">No se han encontrado videojuegos.</p>
+  }
+
+  <hr>
+
+  <!-- Paginación -->
+  <div class="pagination">
+    <button (click)="previousPage()" [disabled]="currentPage === 1">Anterior</button>
+    <span>Página {{ currentPage }} de {{ totalPages }}</span>
+    <button (click)="nextPage()" [disabled]="currentPage >= totalPages">Siguiente</button>
+  </div>
+
+  <p class="total">Registros encontrados: {{ totalItems }}</p>
+</div>

@@ -1,0 +1,208 @@
+:host {
+  --cream: #FFF9F4;
+  --gold: #D4AF37;
+  --ivory: #FAF6F0;
+  --rose: #EED6D3;
+  --brown: #4B3A2F;
+
+  display: block;
+  min-height: 100vh;
+  padding: 2rem 1rem;
+  background: var(--cream);
+  color: var(--brown);
+  font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+h1 {
+  text-align: center;
+  font-size: 2.2rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 3px solid var(--gold);
+}
+
+/* Paneles de búsqueda y filtros */
+.panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  background: var(--ivory);
+  border: 1px solid var(--rose);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1rem;
+}
+
+label {
+  font-weight: 600;
+}
+
+input,
+select {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--rose);
+  border-radius: 8px;
+  background: var(--cream);
+  color: var(--brown);
+  font-size: 0.95rem;
+}
+
+input:focus,
+select:focus {
+  outline: 2px solid var(--gold);
+  outline-offset: 1px;
+}
+
+/* Botones */
+button {
+  padding: 0.5rem 1.1rem;
+  border: none;
+  border-radius: 8px;
+  background: var(--gold);
+  color: var(--brown);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+button:hover:not(:disabled) {
+  background: var(--brown);
+  color: var(--gold);
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+button:disabled {
+  background: var(--rose);
+  color: var(--brown);
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Resultado de búsqueda por ID */
+.result {
+  background: var(--rose);
+  border-left: 5px solid var(--gold);
+  border-radius: 8px;
+  padding: 0.75rem 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.error {
+  color: #8a2d2d;
+  font-weight: 600;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid var(--rose);
+  margin: 1.5rem 0;
+}
+
+/* Tarjetas de videojuegos */
+.game-card {
+  background: var(--ivory);
+  border: 1px solid var(--rose);
+  border-left: 5px solid var(--gold);
+  border-radius: 10px;
+  padding: 0.75rem 1.25rem;
+  margin-bottom: 0.75rem;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.game-card:hover {
+  box-shadow: 0 4px 12px rgba(75, 58, 47, 0.15);
+  transform: translateY(-2px);
+}
+
+.game-card h3 {
+  margin: 0 0 0.25rem;
+}
+
+.game-card p {
+  margin: 0.15rem 0;
+}
+
+.game-card .price {
+  font-weight: 700;
+  color: var(--brown);
+}
+
+.empty {
+  text-align: center;
+  font-style: italic;
+}
+
+/* Paginación */
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+}
+
+.total {
+  text-align: center;
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+/* ===== Formulario Template-Driven ===== */
+h2 {
+  font-size: 1.4rem;
+}
+
+.game-form {
+  background: var(--ivory);
+  border: 1px solid var(--rose);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 0.75rem;
+}
+
+/* Apartado 20: validación visual reactiva */
+.invalid-control {
+  border: 2px solid #bf4040;
+}
+
+.valid-control {
+  border: 2px solid #3a8d4f;
+}
+
+.game-form .error {
+  color: #a52e2e;
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+.game-form .ok {
+  color: #2f7a43;
+  margin: 0.5rem 0;
+}
+
+.actions {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.debug {
+  font-size: 0.8rem;
+  background: var(--cream);
+  padding: 0.5rem;
+  border-radius: 8px;
+}
